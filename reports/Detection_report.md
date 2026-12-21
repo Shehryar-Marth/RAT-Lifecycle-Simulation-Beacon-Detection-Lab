@@ -1,27 +1,29 @@
-# Detection Report — Beaconing Analysis
+# Detection Report — Synthetic Event Analysis
 
-## 1. Objective
-Demonstrate detection of fixed-interval vs jittered C2 beaconing
-in a localhost lab.
+## Objective
 
-## 2. Method
-- Fixed beacon: 6-byte payload, 5s interval, port 4444
-- Jittered beacon: 6-byte payload, 5s ±2s, port 4445
-- Capture: Wireshark, loopback interface
+Explore how a defender can characterize the cadence of network events. The dataset is constructed for illustration, not collected from a real network or malware.
 
-## 3. Observations
-| Property | Fixed | Jitter |
-| :--- | :--- | :--- |
-| Mean interval | 5.00s | X.XXs |
-| Std. deviation | ~0 | X.XXs |
-| Payload size | 6 B | 6 B |
-| Port | 4444 | 4445 |
+## Reproducible method
 
-## 4. Detection
-- Sigma rule: `rules/beacon_fixed.yml`
-- Payload-size fingerprinting still catches jitter
-- Jitter defeats naive interval counting — combine signals
+Run `python3 detect.py examples/synthetic_events.csv`. The analyzer groups by source and destination and computes the event count, mean interval and population standard deviation of intervals.
 
-## 5. Conclusion
-Multi-signal detection (timing variance + payload fingerprint +
-destination reputation) is required against jittered C2.
+## Expected results for the supplied fixture
+
+| Group | Events | Mean interval | Std. deviation |
+| --- | ---: | ---: | ---: |
+| lab-a | 5 | 10.00 s | 0.00 s |
+| lab-b | 5 | 10.00 s | 4.85 s |
+| health-check | 5 | 10.00 s | 0.00 s |
+
+The regular health-check example illustrates why periodicity alone is not evidence of malware.
+
+## Detection limitations
+
+The experimental Sigma rule selects local lab connection events; it does not calculate intervals, payload sizes or repeated connections. Connection telemetry and repeated application messages on a single TCP connection are different observations. The offline fixture is independent of the Sigma rule. No SIEM validation or packet capture has been performed as part of this revision.
+
+The original text-only lifecycle explanation references MITRE ATT&CK for educational context. The analysis is not an implementation of those adversary techniques.
+
+## Conclusion
+
+Treat timing statistics as a triage signal and investigate legitimate service context before escalating. Do not infer infection from this synthetic exercise.

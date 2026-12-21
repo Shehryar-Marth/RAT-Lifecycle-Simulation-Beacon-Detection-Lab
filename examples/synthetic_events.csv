@@ -1,0 +1,16 @@
+timestamp_s,source,destination
+0,lab-a,service-a
+10,lab-a,service-a
+20,lab-a,service-a
+30,lab-a,service-a
+40,lab-a,service-a
+0,lab-b,service-b
+3,lab-b,service-b
+11,lab-b,service-b
+25,lab-b,service-b
+40,lab-b,service-b
+0,health-check,local-service
+10,health-check,local-service
+20,health-check,local-service
+30,health-check,local-service
+40,health-check,local-service
