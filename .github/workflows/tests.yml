@@ -1,0 +1,13 @@
+name: Defensive lab tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile trojan_lab.py detect.py
+      - run: python3 -m unittest -v test_detection
+      - run: python3 detect.py examples/synthetic_events.csv
