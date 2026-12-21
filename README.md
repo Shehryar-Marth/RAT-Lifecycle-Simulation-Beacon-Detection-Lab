@@ -1,26 +1,42 @@
-# RAT-Lifecycle-Simulation-Beacon-Detection-Lab
-Built a safe RAT lifecycle simulation (6 stages, no harmful capability), mapped to MITRE ATT&amp;CK with detection signals. Added a localhost beacon lab, detected fixed vs jittered C2 in Wireshark, and authored a Sigma rule.
-# Trojan Lifecycle Lab — Educational Simulation & Beacon Detection
+# Network Beacon Detection Lab
 
-**Purpose:** Understand how a Remote Access Trojan (RAT) operates
-across its lifecycle, and how to detect each stage — *without
-implementing any harmful capability.*
+**Defensives IT-Security-Lernprojekt | Python · Netzwerkanalyse · Sigma**
 
-## ⚠️ Safety
-- Localhost only (127.0.0.1)
-- No persistence, no execution, no file access, no exfiltration
-- Fixed low-entropy payload, for detection practice only
-- Run only on a machine you own or in an isolated VM
+Dieses Projekt untersucht periodische Netzwerkereignisse anhand synthetischer Daten. Ziel ist es, Auffälligkeiten zu erkennen und Fehlalarme kritisch zu beurteilen.
 
-## Contents
-| File | Description |
-| :--- | :--- |
-| `trojan_lab.py` | Simulation + fixed/jittered beacons |
-| `reports/detection_report.md` | ATT&CK mapping + detection notes |
-| `screenshots/` | Wireshark IO graphs (fixed vs jittered) |
+## Schnellstart (ohne Netzwerkverkehr)
 
-## Usage
+Python 3.8+; keine zusätzlichen Bibliotheken erforderlich.
+
 ```bash
-python trojan_lab.py simulate
-python trojan_lab.py beacon-fixed
-python trojan_lab.py beacon-jitter
+python3 detect.py examples/synthetic_events.csv
+python3 -m unittest -v test_detection
+```
+
+Der Offline-Analysator gruppiert Ereignisse nach Quelle und Ziel und berechnet Anzahl, mittleren Zeitabstand und Standardabweichung. Regelmäßige Ereignisse können auch von legitimen Diensten stammen.
+
+## Aufbau
+
+| Datei | Zweck |
+| --- | --- |
+| `detect.py` | Offline-Analyse synthetischer CSV-Ereignisse |
+| `examples/synthetic_events.csv` | Reproduzierbare Beispieldaten, keine echten Mitschnitte |
+| `reports/Detection_report.md` | Ergebnisse, Fehlalarme und Grenzen |
+| `rules/beacon_fixed.yml` | Experimentelle Sigma-Regel für lokale Laborereignisse |
+| `trojan_lab.py` | Bestehende textbasierte Lifecycle-Demonstration und lokale Netzwerkübung |
+| `test_detection.py` | Automatisierte Offline-Tests |
+
+## Sicherheitsgrenzen
+
+Die ursprüngliche Netzwerkübung ist auf localhost begrenzt. Sie enthält keine Fernsteuerung, Persistenz oder Datendiebstahl-Funktionen. Die empfohlenen Offline-Tests benötigen keine Netzwerkverbindung und starten die Netzwerkübung nicht. Die statische Prüfung der Host-Konstante ist keine vollständige Sicherheitsprüfung.
+
+Die Sigma-Regel ist ein experimenteller Hinweis für passende Windows-Netzwerkereignisse, kein Nachweis für Schadsoftware. Sie wurde nicht in einem SIEM validiert. Es liegen keine verifizierten Wireshark-Mitschnitte vor.
+
+## Lernziele
+
+- Netzwerkprotokollierung und einfache statistische Auswertung
+- Defensive Erkennung und Fehlalarme
+- Einordnung von Bedrohungen mit MITRE ATT&CK
+- Reproduzierbare Tests und nachvollziehbare Dokumentation
+
+KI-gestützte Überarbeitung von Dokumentation, Offline-Auswertung und Tests. Kein produktionsreifes Sicherheitssystem.
